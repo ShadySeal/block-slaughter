@@ -10,7 +10,8 @@ namespace bk
         const char* title;
         WindowMode mode;
 
-        WindowProps(unsigned int width = 1280,
+        WindowProps(
+            unsigned int width = 1280,
             unsigned int height = 720,
             const char* title = "Block Slaughter",
             WindowMode mode = WindowMode::WINDOWED)

@@ -26,6 +26,10 @@ namespace bk
 
         Window& getWindow() { return *m_window; };
 
+        // TODO: This is a temporary hack. It's probably not a good idea to have renderer as global.
+        // Most likely GameLayer will be the only class that needs renderer.
+        Renderer& getRenderer() { return *m_renderer; };
+
         static App& get() { return *s_instance; };
 
     private:

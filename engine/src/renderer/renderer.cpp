@@ -4,6 +4,7 @@
 
 #include "engine/core/assert.h"
 #include "engine/core/app.h"
+#include "engine/core/scene_manager.h"
 
 namespace bk
 {
@@ -24,12 +25,13 @@ namespace bk
 
     void Renderer::render()
     {
-        glClearColor(0, 0, 1, 1);
+        glm::vec4 bColor = SceneManager::get().getActiveScene().getBackgroundColor();;
+        glClearColor(bColor.x, bColor.y, bColor.z, bColor.w);
         glClear(GL_COLOR_BUFFER_BIT);
     }
 
     void Renderer::setViewport(int x, int y, int width, int height)
     {
-        glViewport(0, 0, width, height);
+        glViewport(x, y, width, height);
     }
 }

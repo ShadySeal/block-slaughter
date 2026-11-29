@@ -1,5 +1,7 @@
 #pragma once
 
+#include "engine/core/scene.h"
+
 namespace bk
 {
     class Renderer
