@@ -1,0 +1,16 @@
+#pragma once
+
+#include "engine/core/layers/layer.h"
+
+namespace bk
+{
+    class GameLayer : public Layer
+    {
+    public:
+        void onAttach() override;
+        void onDetach() override;
+        void onUpdate() override;
+        void onRender() override;
+        void onEvent(Event& event) override;
+    };
+}

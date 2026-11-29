@@ -1,6 +1,7 @@
 #include <engine/core/app.h>
 #include <engine/core/log.h>
-#include <engine/debug/imgui_layer.h>
+#include <engine/core/layers/game_layer.h>
+#include <engine/core/layers/debug/imgui_layer.h>
 
 int main()
 {
@@ -8,6 +9,7 @@ int main()
 
     bk::App app;
 
+    app.pushLayer(new bk::GameLayer());
     app.pushOverlay(new bk::ImGuiLayer());
 
     app.run();

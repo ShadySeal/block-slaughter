@@ -1,6 +1,6 @@
 #pragma once
 
-#include "engine/core/layer.h"
+#include "engine/core/layers/layer.h"
 
 namespace bk
 {
@@ -10,5 +10,6 @@ namespace bk
         void onAttach() override;
         void onDetach() override;
         void onUpdate() override;
+        void onRender() override;
     };
 }

@@ -1,4 +1,3 @@
-#include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
 #include "engine/core/window.h"
@@ -63,11 +62,6 @@ namespace bk
 
         glfwMakeContextCurrent(m_window);
 
-        int loaded = gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
-        BK_CORE_ASSERT(loaded, "Could not initialize GLAD!");
-
-        glViewport(0, 0, m_data.wWidth, m_data.wHeight);
-
         glfwSetWindowUserPointer(m_window, &m_data);
 
         setCallbacks();
@@ -89,8 +83,6 @@ namespace bk
 
             data.fWidth = width;
             data.fHeight = height;
-
-            glViewport(0, 0, width, height);
 
             WindowResizeEvent event(width, height);
             data.eventCallback(event);
@@ -182,5 +174,10 @@ namespace bk
     void Window::swapBuffers()
     {
         glfwSwapBuffers(m_window);
+    }
+
+    void* Window::getProcAddress(const char* procname)
+    {
+        return reinterpret_cast<void*>(glfwGetProcAddress(procname));
     }
 }

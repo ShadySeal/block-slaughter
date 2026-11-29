@@ -1,6 +1,6 @@
 #pragma once
 
-#include "events/event.h"
+#include "engine/core/events/event.h"
 
 namespace bk
 {
@@ -13,6 +13,7 @@ namespace bk
         virtual void onAttach() {}
         virtual void onDetach() {}
         virtual void onUpdate() {}
+        virtual void onRender() {}
         virtual void onEvent(Event& event) {}
     };
 }

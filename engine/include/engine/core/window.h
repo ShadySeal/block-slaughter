@@ -17,14 +17,15 @@ namespace bk
         void pollEvents();
         void swapBuffers();
 
-        int getWindowWidth() { return m_data.wWidth; };
-        int getWindowHeight() { return m_data.wHeight; };
-        int getFramebufferWidth() { return m_data.fWidth; };
-        int getFramebufferHeight() { return m_data.fHeight; };
+        int getWindowWidth() const { return m_data.wWidth; };
+        int getWindowHeight() const { return m_data.wHeight; };
+        int getFramebufferWidth() const { return m_data.fWidth; };
+        int getFramebufferHeight() const { return m_data.fHeight; };
 
         void setEventCallback(const std::function<void(Event&)> callback) { m_data.eventCallback = callback; };
 
         GLFWwindow* getNativeWindow() const { return m_window; };
+        static void* getProcAddress(const char* procname);
 
     private:
         GLFWwindow* m_window;

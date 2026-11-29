@@ -1,5 +1,3 @@
-#include <glad/glad.h>
-
 #include "engine/core/app.h"
 
 #include "engine/core/assert.h"
@@ -15,6 +13,8 @@ namespace bk
 
         m_window = std::make_unique<Window>();
         m_window->setEventCallback(BIND_EVENT_FN(App::onEvent));
+
+        m_renderer = std::make_unique<Renderer>();
     }
 
     App::~App()
@@ -28,15 +28,19 @@ namespace bk
 
         while (m_running)
         {
-            glClearColor(0, 0, 1, 1);
-            glClear(GL_COLOR_BUFFER_BIT);
+            //m_renderer->render();
+            m_window->pollEvents();
 
             for (Layer* layer : m_layerStack)
             {
                 layer->onUpdate();
             }
 
-            m_window->pollEvents();
+            for (Layer* layer : m_layerStack)
+            {
+                layer->onRender();
+            }
+            
             m_window->swapBuffers();
         }
     }
@@ -46,6 +50,7 @@ namespace bk
         EventPropagator propagator(event);
 
         propagator.propagate<WindowCloseEvent>(BIND_EVENT_FN(App::onWindowClosed));
+        propagator.propagate<WindowResizeEvent>(BIND_EVENT_FN(App::onWindowResized));
 
         for (auto it = m_layerStack.end(); it != m_layerStack.begin();)
         {
@@ -69,8 +74,13 @@ namespace bk
         layer->onAttach();
     }
 
-     void App::onWindowClosed(WindowCloseEvent& event)
+    void App::onWindowClosed(WindowCloseEvent& event)
     {
         m_running = false;
+    }
+
+    void App::onWindowResized(WindowResizeEvent& event)
+    {
+        m_renderer->setViewport(0, 0, event.getWindowWidth(), event.getWindowHeight());
     }
 }

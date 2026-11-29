@@ -1,7 +1,7 @@
 #include <backends/imgui_impl_opengl3.h>
 #include <backends/imgui_impl_glfw.h>
 
-#include "engine/debug/imgui_layer.h"
+#include "engine/core/layers/debug/imgui_layer.h"
 
 #include "engine/core/app.h"
 
@@ -24,6 +24,11 @@ namespace bk
     }
     
     void ImGuiLayer::onUpdate()
+    {
+        
+    }
+
+    void ImGuiLayer::onRender()
     {
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();

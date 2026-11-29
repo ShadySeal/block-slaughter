@@ -1,11 +1,13 @@
 #pragma once
 
 #include "engine/core/window.h"
+#include "engine/renderer/renderer.h"
 #include "engine/core/log.h"
 #include "engine/core/events/event_propagator.h"
 #include "engine/core/events/window_close_event.h"
-#include "engine/core/layer.h"
-#include "engine/core/layer_stack.h"
+#include "engine/core/events/window_resize_event.h"
+#include "engine/core/layers/layer.h"
+#include "engine/core/layers/layer_stack.h"
 
 namespace bk
 {
@@ -30,9 +32,11 @@ namespace bk
         static App* s_instance;
 
         std::unique_ptr<Window> m_window;
+        std::unique_ptr<Renderer> m_renderer;
         bool m_running;
         LayerStack m_layerStack;
 
         void onWindowClosed(WindowCloseEvent& event);
+        void onWindowResized(WindowResizeEvent& event);
     };
 }
