@@ -12,14 +12,14 @@ int main()
 
     bk::App app;
 
+    app.pushLayer(new bk::GameLayer());
+    app.pushOverlay(new bk::ImGuiLayer());
+
     bk::SceneManager sceneManager;
 
     std::shared_ptr<bs::MainScene> mainScene = std::make_shared<bs::MainScene>("Main Scene");
     sceneManager.addScene(mainScene);
     sceneManager.setActiveScene("Main Scene");
-
-    app.pushLayer(new bk::GameLayer());
-    app.pushOverlay(new bk::ImGuiLayer());
 
     app.run();
 

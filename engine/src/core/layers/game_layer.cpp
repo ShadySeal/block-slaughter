@@ -22,7 +22,7 @@ namespace bk
 
     void GameLayer::onRender(Renderer& renderer)
     {
-        renderer.render();
+        renderer.drawModels();
         SceneManager::get().getActiveScene().getBackgroundColor();
     }
 

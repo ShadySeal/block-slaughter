@@ -24,6 +24,8 @@ namespace bk
 
     void App::run()
     {
+        m_renderer->init();
+
         m_running = true;
 
         while (m_running)
@@ -43,6 +45,7 @@ namespace bk
             m_window->swapBuffers();
         }
 
+        m_renderer->shutdown();
         m_window->shutdown();
     }
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "engine/core/scene.h"
+#include <glm/glm.hpp>
 
 namespace bk
 {
@@ -9,10 +9,15 @@ namespace bk
     public:
         Renderer();
 
-        void render();
+        void init();
+        void drawModels();
         void setViewport(int x, int y, int width, int height);
+        void shutdown();
 
     private:
-        void init();
+        glm::vec4 m_backgroundColor;
+
+        unsigned int m_vbo, m_vao, m_ebo;
+        unsigned int m_shaderProgram;
     };
 }
