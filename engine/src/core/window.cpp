@@ -48,6 +48,10 @@ namespace bk
             s_glfwInitialized = true;
         }
 
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
+        glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+
         m_window = glfwCreateWindow(props.width, props.height, m_data.title, NULL, NULL);
 
         glfwGetWindowSize(m_window, &m_data.wWidth, &m_data.wHeight);
@@ -179,5 +183,10 @@ namespace bk
     void* Window::getProcAddress(const char* procname)
     {
         return reinterpret_cast<void*>(glfwGetProcAddress(procname));
+    }
+
+    void Window::shutdown() const
+    {
+        glfwTerminate();
     }
 }

@@ -6,6 +6,7 @@ namespace bs
 {
     class MainScene : public bk::Scene
     {
-        
+    public:
+        MainScene(std::string name);
     };
 }

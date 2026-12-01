@@ -2,5 +2,9 @@
 
 namespace bs
 {
-
+    MainScene::MainScene(std::string name)
+        : Scene(name)
+    {
+        
+    }
 }

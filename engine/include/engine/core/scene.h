@@ -2,7 +2,6 @@
 
 #include <glm/glm.hpp>
 
-#include "engine/core/scene_props.h"
 #include "engine/core/entity.h"
 
 namespace bk
@@ -10,25 +9,19 @@ namespace bk
     class Scene
     {
     public:
-        Scene(const SceneProps& props = SceneProps());
+        
 
         void update();
 
-        std::string getName() const { return m_data.name; };
-        glm::vec4 getBackgroundColor() { return m_data.backgroundColor; };
+        std::string getName() const { return m_name; };
+        glm::vec4 getBackgroundColor() { return m_backgroundColor; };
 
     protected:
-        struct SceneData
-        {
-            std::string name; 
-            glm::vec4 backgroundColor;
-        };
+        Scene(std::string name);
 
-        SceneData m_data;
+        std::string m_name; 
+        glm::vec4 m_backgroundColor;
 
         std::vector<Entity*> m_entities;
-
-    private:
-        void init(const SceneProps& props);
     };
 }

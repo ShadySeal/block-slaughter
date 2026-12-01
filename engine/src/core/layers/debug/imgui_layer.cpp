@@ -13,7 +13,7 @@ namespace bk
         ImGui::StyleColorsDark();
 
         ImGui_ImplGlfw_InitForOpenGL(App::get().getWindow().getNativeWindow(), true);
-        ImGui_ImplOpenGL3_Init("#version 330");
+        ImGui_ImplOpenGL3_Init("#version 460");
     }
 
     void ImGuiLayer::onDetach()
@@ -28,7 +28,7 @@ namespace bk
         
     }
 
-    void ImGuiLayer::onRender()
+    void ImGuiLayer::onRender(Renderer& renderer)
     {
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();

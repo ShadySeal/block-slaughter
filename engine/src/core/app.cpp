@@ -28,7 +28,6 @@ namespace bk
 
         while (m_running)
         {
-            //m_renderer->render();
             m_window->pollEvents();
 
             for (Layer* layer : m_layerStack)
@@ -38,11 +37,13 @@ namespace bk
 
             for (Layer* layer : m_layerStack)
             {
-                layer->onRender();
+                layer->onRender(*m_renderer);
             }
             
             m_window->swapBuffers();
         }
+
+        m_window->shutdown();
     }
 
     void App::onEvent(Event& event)

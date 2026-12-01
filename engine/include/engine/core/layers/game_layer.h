@@ -10,7 +10,7 @@ namespace bk
         void onAttach() override;
         void onDetach() override;
         void onUpdate() override;
-        void onRender() override;
+        void onRender(Renderer& renderer) override;
         void onEvent(Event& event) override;
     };
 }

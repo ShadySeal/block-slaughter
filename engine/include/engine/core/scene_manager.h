@@ -9,13 +9,13 @@ namespace bk
     public:
         SceneManager();
 
+        static SceneManager& get() { return *s_instance; };
+
         void setActiveScene(std::string name);
         Scene& getActiveScene() const { return *m_activeScene; };
 
         void addScene(const std::shared_ptr<Scene>& scene);
         std::shared_ptr<Scene> getScene(std::string name);
-
-        static SceneManager& get() { return *s_instance; };
 
     private:
         static SceneManager* s_instance;

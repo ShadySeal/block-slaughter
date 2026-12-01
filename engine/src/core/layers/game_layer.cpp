@@ -20,9 +20,9 @@ namespace bk
         
     }
 
-    void GameLayer::onRender()
+    void GameLayer::onRender(Renderer& renderer)
     {
-        App::get().getRenderer().render();
+        renderer.render();
         SceneManager::get().getActiveScene().getBackgroundColor();
     }
 

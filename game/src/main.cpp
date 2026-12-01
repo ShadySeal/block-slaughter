@@ -1,7 +1,6 @@
 #include <engine/core/app.h>
 #include <engine/core/log.h>
 #include <engine/core/scene_manager.h>
-#include <engine/core/scene_props.h>
 #include <engine/core/layers/game_layer.h>
 #include <engine/core/layers/debug/imgui_layer.h>
 
@@ -15,7 +14,7 @@ int main()
 
     bk::SceneManager sceneManager;
 
-    std::shared_ptr<bs::MainScene> mainScene = std::make_shared<bs::MainScene>(bk::SceneProps("Main Scene"));
+    std::shared_ptr<bs::MainScene> mainScene = std::make_shared<bs::MainScene>("Main Scene");
     sceneManager.addScene(mainScene);
     sceneManager.setActiveScene("Main Scene");
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "engine/core/events/event.h"
+#include "engine/renderer/renderer.h"
 
 namespace bk
 {
@@ -13,7 +14,7 @@ namespace bk
         virtual void onAttach() {}
         virtual void onDetach() {}
         virtual void onUpdate() {}
-        virtual void onRender() {}
+        virtual void onRender(Renderer& renderer) {}
         virtual void onEvent(Event& event) {}
     };
 }

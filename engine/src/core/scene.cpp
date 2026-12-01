@@ -2,14 +2,9 @@
 
 namespace bk
 {
-    Scene::Scene(const SceneProps& props)
+    Scene::Scene(std::string name)
+        : m_name(name)
     {
-        init(props);
-    }
-
-    void Scene::init(const SceneProps& props)
-    {
-        m_data.name = props.name;
-        m_data.backgroundColor = props.backgroundColor;
+        m_backgroundColor = glm::vec4(0, 0, 0, 1);
     }
 }
