@@ -2,6 +2,8 @@
 
 #include <glm/glm.hpp>
 
+#include "engine/renderer/shader.h"
+
 namespace bk
 {
     class Renderer
@@ -19,5 +21,7 @@ namespace bk
 
         unsigned int m_vbo, m_vao, m_ebo;
         unsigned int m_shaderProgram;
+
+        Shader m_shader;
     };
 }

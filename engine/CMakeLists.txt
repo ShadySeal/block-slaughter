@@ -29,4 +29,6 @@ target_precompile_headers(brick_engine PUBLIC
     <csignal>
     <functional>
     <concepts>
+    <fstream>
+    <sstream>
 )
