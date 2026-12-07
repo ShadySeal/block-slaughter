@@ -118,4 +118,9 @@ namespace bk
             }
         }
     }
+
+    void Shader::destroy()
+    {
+        glDeleteProgram(ID);
+    }
 }

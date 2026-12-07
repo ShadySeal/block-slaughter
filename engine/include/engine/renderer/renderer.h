@@ -3,6 +3,7 @@
 #include <glm/glm.hpp>
 
 #include "engine/renderer/shader.h"
+#include "engine/renderer/model.h"
 
 namespace bk
 {
@@ -20,8 +21,11 @@ namespace bk
         glm::vec4 m_backgroundColor;
 
         unsigned int m_vbo, m_vao, m_ebo;
-        unsigned int m_shaderProgram;
+        unsigned int m_texture;
 
         Shader m_shader;
+        std::list<std::unique_ptr<Model>> m_models;
+
+        void addModel(std::unique_ptr<Model> model);
     };
 }

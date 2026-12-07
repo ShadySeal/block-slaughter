@@ -9,11 +9,11 @@ target_include_directories(brick_engine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/inclu
 target_link_libraries(brick_engine
     PRIVATE
         OpenGL::GL
-        glad
         glfw
         imgui
         stb
     PUBLIC
+        glad
         glm::glm
         spdlog::spdlog
 )
@@ -31,4 +31,6 @@ target_precompile_headers(brick_engine PUBLIC
     <concepts>
     <fstream>
     <sstream>
+    <list>
+    <array>
 )
