@@ -1,0 +1,10 @@
+#pragma once
+
+namespace bk
+{
+    struct Texture
+    {
+        unsigned int id;
+        std::string type;
+    };
+}

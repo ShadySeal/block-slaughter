@@ -1,15 +1,13 @@
 #pragma once
 
-#include <glad/glad.h>
+#include <glm/glm.hpp>
 
 namespace bk
 {
     struct Vertex
     {
-        std::array<GLfloat, 3> position;
-        std::array<GLfloat, 3> color;
-
-        Vertex(std::array<GLfloat, 3> position, std::array<GLfloat, 3> color)
-            : position(position), color(color) {}
+        glm::vec3 position;
+        glm::vec3 normal;
+        glm::vec2 texCoords;
     };
 }
