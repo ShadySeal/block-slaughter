@@ -16,6 +16,7 @@ target_link_libraries(brick_engine
         glad
         glm::glm
         spdlog::spdlog
+        assimp
 )
 
 target_precompile_headers(brick_engine PUBLIC

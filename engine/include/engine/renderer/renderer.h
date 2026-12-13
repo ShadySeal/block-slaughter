@@ -24,7 +24,7 @@ namespace bk
         unsigned int m_texture;
 
         Shader m_shader;
-        std::list<std::unique_ptr<Model>> m_models;
+        std::vector<std::unique_ptr<Model>> m_models;
 
         void addModel(std::unique_ptr<Model> model);
     };

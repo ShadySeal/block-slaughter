@@ -1,3 +1,5 @@
+#include <glad/glad.h>
+
 #include "engine/renderer/mesh.h"
 
 namespace bk
@@ -47,9 +49,13 @@ namespace bk
             std::string number;
             std::string name = m_textures[i].type;
             if(name == "texture_diffuse")
+            {
                 number = std::to_string(diffuseNr++);
+            }
             else if(name == "texture_specular")
+            {
                 number = std::to_string(specularNr++);
+            }
 
             shader.setInt(("material." + name + number).c_str(), i);
             glBindTexture(GL_TEXTURE_2D, m_textures[i].id);

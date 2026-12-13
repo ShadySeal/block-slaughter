@@ -6,5 +6,6 @@ namespace bk
     {
         unsigned int id;
         std::string type;
+        std::string path;
     };
 }

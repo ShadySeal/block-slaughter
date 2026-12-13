@@ -1,6 +1,7 @@
 #pragma once
 
 #include <glad/glad.h>
+#include <assimp/scene.h>
 
 #include "engine/renderer/mesh.h"
 
@@ -9,15 +10,18 @@ namespace bk
     class Model
     {
     public:
-        Model(Mesh mesh)
-            : m_mesh(mesh) {}
+        Model(const std::string& path);
 
-        void create();
+        void draw(Shader& shader);
 
     private:
-        Mesh m_mesh;
-        GLuint m_vao;
-        GLuint m_vbo;
-        GLuint m_ebo;
+        std::vector<Mesh> m_meshes;
+        std::string m_directory;
+        std::vector<Texture> textures_loaded; 
+
+        void loadModel(std::string path);
+        void processNode(aiNode* node, const aiScene* scene);
+        Mesh processMesh(aiMesh* mesh, const aiScene* scene);
+        std::vector<Texture> loadMaterialTextures(aiMaterial *mat, aiTextureType type, std::string typeName);
     };
 }

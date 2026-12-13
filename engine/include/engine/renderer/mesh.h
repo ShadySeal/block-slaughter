@@ -1,7 +1,5 @@
 #pragma once
 
-#include <glad/glad.h>
-
 #include "engine/renderer/vertex.h"
 #include "engine/renderer/texture.h"
 #include "engine/renderer/shader.h"
@@ -13,7 +11,7 @@ namespace bk
     public:
         Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures);
 
-        void draw(Shader &shader);
+        void draw(Shader& shader);
 
         std::vector<Vertex> getVertices() const { return m_vertices; };
         std::vector<unsigned int> getIndices() const { return m_indices; };
