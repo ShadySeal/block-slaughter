@@ -3,7 +3,6 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-#include <GLFW/glfw3.h> // TODO: Remove this
 
 #include "engine/renderer/renderer.h"
 
@@ -26,6 +25,8 @@ namespace bk
         int loaded = gladLoadGLLoader(Window::getProcAddress);
         BK_CORE_ASSERT(loaded, "Could not initialize GLAD!");
 
+        stbi_set_flip_vertically_on_load(true);
+
         int width = App::get().getWindow().getFramebufferWidth();
         int height = App::get().getWindow().getFramebufferHeight();
         setViewport(0, 0, width, height);
@@ -34,11 +35,11 @@ namespace bk
 
         glEnable(GL_DEPTH_TEST);
 
-        m_shader.load("/home/leevi/Projects/block-slaughter/game/assets/shaders/vertex.vert", "/home/leevi/Projects/block-slaughter/game/assets/shaders/fragment.frag");
+        m_shader.load(BK_ASSET_DIR "shaders/basic.vert", BK_ASSET_DIR "shaders/unlit.frag");
 
-        addModel(std::make_unique<Model>("/home/leevi/Projects/block-slaughter/game/assets/models/utah_teapot.obj"));
+        addModel(std::make_unique<Model>("/home/leevi/Projects/block-slaughter/game/assets/models/backpack/backpack.obj"));
         
-        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+        //glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
     }
 
     void Renderer::drawModels()
@@ -55,7 +56,7 @@ namespace bk
         glm::mat4 model         = glm::mat4(1.0f); // make sure to initialize matrix to identity matrix first
         glm::mat4 view          = glm::mat4(1.0f);
         glm::mat4 projection    = glm::mat4(1.0f);
-        model = glm::rotate(model, (float)glfwGetTime() * glm::radians(50.0f), glm::vec3(0.2f, 1.0f, 0.0f));
+        //model = glm::rotate(model, (float)glfwGetTime() * glm::radians(50.0f), glm::vec3(0.2f, 1.0f, 0.0f));
         view  = glm::translate(view, glm::vec3(0.0f, -1.0f, -7.0f));
         int width = App::get().getWindow().getFramebufferWidth();
         int height = App::get().getWindow().getFramebufferHeight();

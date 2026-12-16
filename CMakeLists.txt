@@ -30,13 +30,13 @@ set(SPDLOG_BUILD_TESTS    OFF CACHE BOOL "" FORCE)
 set(SPDLOG_INSTALL        OFF CACHE BOOL "" FORCE)
 
 # Libraries
-add_subdirectory(libs/assimp)
-add_subdirectory(libs/glad)
-add_subdirectory(libs/glfw)
-add_subdirectory(libs/glm)
-include(libs/imgui.cmake)
-add_subdirectory(libs/spdlog)
-add_subdirectory(libs/stb)
+add_subdirectory(external/assimp)
+add_subdirectory(external/glad)
+add_subdirectory(external/glfw)
+add_subdirectory(external/glm)
+include(external/imgui.cmake)
+add_subdirectory(external/spdlog)
+add_subdirectory(external/stb)
 
 # Project targets
 add_subdirectory(game)

@@ -24,7 +24,7 @@ target_precompile_headers(brick_engine PUBLIC
     <memory>
     <algorithm>
     <string>
-    <vector> 
+    <vector>
     <unordered_map>
     <map>
     <csignal>
@@ -34,4 +34,8 @@ target_precompile_headers(brick_engine PUBLIC
     <sstream>
     <list>
     <array>
+)
+
+target_compile_definitions(brick_engine PRIVATE
+    BK_ASSET_DIR="${CMAKE_SOURCE_DIR}/engine/assets/"
 )

@@ -4,6 +4,7 @@
 #include <assimp/postprocess.h>
 
 #include "engine/renderer/texture_loader.h"
+#include "engine/core/log.h"
 
 namespace bk
 {
@@ -27,7 +28,7 @@ namespace bk
         
         if(!scene || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !scene->mRootNode) 
         {
-            std::cout << "ERROR::ASSIMP::" << import.GetErrorString() << std::endl;
+            BK_LOG_CORE_ERROR("Model loading failed: {}", import.GetErrorString());
             return;
         }
 
@@ -99,17 +100,17 @@ namespace bk
         {
             aiMaterial* material = scene->mMaterials[mesh->mMaterialIndex];
             std::vector<Texture> diffuseMaps = loadMaterialTextures(material, 
-                                                aiTextureType_DIFFUSE, "texture_diffuse");
+                                                aiTextureType_DIFFUSE, Texture::DIFFUSE);
             textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end());
             std::vector<Texture> specularMaps = loadMaterialTextures(material, 
-                                                aiTextureType_SPECULAR, "texture_specular");
+                                                aiTextureType_SPECULAR, Texture::SPECULAR);
             textures.insert(textures.end(), specularMaps.begin(), specularMaps.end());
         }
 
         return Mesh(vertices, indices, textures);
     }
 
-    std::vector<Texture> Model::loadMaterialTextures(aiMaterial *mat, aiTextureType type, std::string typeName)
+    std::vector<Texture> Model::loadMaterialTextures(aiMaterial *mat, aiTextureType type, Texture::Type typeName)
     {
         std::vector<Texture> textures;
         for(unsigned int i = 0; i < mat->GetTextureCount(type); i++)

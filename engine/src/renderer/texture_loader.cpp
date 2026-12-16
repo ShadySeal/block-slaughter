@@ -3,6 +3,8 @@
 #include <glad/glad.h>
 #include <stb/stb_image.h>
 
+#include "engine/core/log.h"
+
 namespace bk
 {
     unsigned int loadTexture(const char* path, const std::string& directory)
@@ -44,7 +46,7 @@ namespace bk
         }
         else
         {
-            std::cout << "Texture failed to load at path: " << path << std::endl;
+            BK_LOG_CORE_ERROR("Texture failed to load at path: {}", path);
             stbi_image_free(data);
         }
 

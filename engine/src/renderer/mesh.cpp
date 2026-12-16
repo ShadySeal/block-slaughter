@@ -47,7 +47,7 @@ namespace bk
             glActiveTexture(GL_TEXTURE0 + i); // activate proper texture unit before binding
             // retrieve texture number (the N in diffuse_textureN)
             std::string number;
-            std::string name = m_textures[i].type;
+            std::string name = Texture::typeToString(m_textures[i].type);
             if(name == "texture_diffuse")
             {
                 number = std::to_string(diffuseNr++);
