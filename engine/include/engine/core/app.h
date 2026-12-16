@@ -36,6 +36,9 @@ namespace bk
         bool m_running;
         LayerStack m_layerStack;
 
+        float m_deltaTime;
+        float m_lastFrame;
+
         void onWindowClosed(WindowCloseEvent& event);
         void onWindowResized(WindowResizeEvent& event);
     };

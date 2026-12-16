@@ -30,11 +30,16 @@ namespace bk
 
         while (m_running)
         {
+            // Calculate deltaTime
+            float currentFrame = m_window->getTime();
+            m_deltaTime = currentFrame - m_lastFrame;
+            m_lastFrame = currentFrame;
+
             m_window->pollEvents();
 
             for (Layer* layer : m_layerStack)
             {
-                layer->onUpdate();
+                layer->onUpdate(m_deltaTime);
             }
 
             for (Layer* layer : m_layerStack)

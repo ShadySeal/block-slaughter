@@ -185,6 +185,11 @@ namespace bk
         return reinterpret_cast<void*>(glfwGetProcAddress(procname));
     }
 
+    float Window::getTime()
+    {
+        return static_cast<float>(glfwGetTime());
+    }
+
     void Window::shutdown() const
     {
         glfwTerminate();

@@ -13,7 +13,7 @@ namespace bk
 
         virtual void onAttach() {}
         virtual void onDetach() {}
-        virtual void onUpdate() {}
+        virtual void onUpdate(const float& deltaTime) {}
         virtual void onRender(Renderer& renderer) {}
         virtual void onEvent(Event& event) {}
     };

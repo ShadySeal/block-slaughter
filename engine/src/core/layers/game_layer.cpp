@@ -15,7 +15,7 @@ namespace bk
 
     }
     
-    void GameLayer::onUpdate()
+    void GameLayer::onUpdate(const float& deltaTime)
     {
         
     }

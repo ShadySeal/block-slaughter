@@ -23,7 +23,7 @@ namespace bk
         ImGui::DestroyContext();
     }
     
-    void ImGuiLayer::onUpdate()
+    void ImGuiLayer::onUpdate(const float& deltaTime)
     {
         
     }

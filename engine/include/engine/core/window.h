@@ -26,6 +26,7 @@ namespace bk
 
         GLFWwindow* getNativeWindow() const { return m_window; };
         static void* getProcAddress(const char* procname);
+        float getTime();
 
         void shutdown() const;
 
