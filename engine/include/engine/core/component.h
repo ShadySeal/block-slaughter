@@ -5,8 +5,8 @@ namespace bk
     class Component
     {
     public:
-        virtual ~Component();
+        virtual ~Component() = default;
 
-        virtual void update();
+        virtual void update(const float& deltaTime);
     };
 }

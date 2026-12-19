@@ -15,15 +15,15 @@ namespace bk
 
     }
     
-    void GameLayer::onUpdate(const float& deltaTime)
+    void GameLayer::onUpdate(float deltaTime)
     {
-        
+        SceneManager::get().getActiveScene().update(deltaTime);
     }
 
     void GameLayer::onRender(Renderer& renderer)
     {
-        renderer.drawModels();
-        SceneManager::get().getActiveScene().getBackgroundColor();
+        renderer.setBackgroundColor(SceneManager::get().getActiveScene().getBackgroundColor());
+        SceneManager::get().getActiveScene().render(renderer);
     }
 
     void GameLayer::onEvent(Event& event)

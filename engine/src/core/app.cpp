@@ -15,6 +15,7 @@ namespace bk
         m_window->setEventCallback(BIND_EVENT_FN(App::onEvent));
 
         m_renderer = std::make_unique<Renderer>();
+        m_renderer->init();
     }
 
     App::~App()
@@ -24,8 +25,6 @@ namespace bk
 
     void App::run()
     {
-        m_renderer->init();
-
         m_running = true;
 
         while (m_running)

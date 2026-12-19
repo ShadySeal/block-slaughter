@@ -8,7 +8,8 @@
 
 namespace bk
 {
-    Model::Model(const std::string& path)
+    Model::Model(const std::string& path, const Transform& transform)
+        : m_transform(transform)
     {
         loadModel(path);
     }

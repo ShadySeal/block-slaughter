@@ -13,10 +13,11 @@ namespace bk
         Renderer();
 
         void init();
-        void drawModels();
+        void drawModel(Model& model);
         void setViewport(int x, int y, int width, int height);
+        void setBackgroundColor(glm::vec4 color);
         void shutdown();
-
+        
     private:
         glm::vec4 m_backgroundColor;
 

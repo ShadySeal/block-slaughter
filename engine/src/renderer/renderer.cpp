@@ -12,6 +12,7 @@
 #include "engine/renderer/vertex.h"
 #include "engine/renderer/mesh.h"
 #include "engine/renderer/model.h"
+#include "engine/math/transform.h"
 
 namespace bk
 {
@@ -31,18 +32,18 @@ namespace bk
         int height = App::get().getWindow().getFramebufferHeight();
         setViewport(0, 0, width, height);
 
-        m_backgroundColor = SceneManager::get().getActiveScene().getBackgroundColor();
-
         glEnable(GL_DEPTH_TEST);
 
         m_shader.load(BK_ASSET_DIR "shaders/basic.vert", BK_ASSET_DIR "shaders/unlit.frag");
 
-        addModel(std::make_unique<Model>("/home/leevi/Projects/block-slaughter/game/assets/models/backpack/backpack.obj"));
+        std::string path = "/home/leevi/Projects/block-slaughter/game/assets/models/backpack/backpack.obj";
+
+        addModel(std::make_unique<Model>(path, Transform(glm::vec3(0.0f, 0.0f, -6.0f))));
         
         //glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
     }
 
-    void Renderer::drawModels()
+    void Renderer::drawModel(Model& m)
     {
         glClearColor(m_backgroundColor.x,
             m_backgroundColor.y,
@@ -53,21 +54,21 @@ namespace bk
 
         m_shader.use();
 
-        glm::mat4 model         = glm::mat4(1.0f); // make sure to initialize matrix to identity matrix first
-        glm::mat4 view          = glm::mat4(1.0f);
-        glm::mat4 projection    = glm::mat4(1.0f);
-        //model = glm::rotate(model, (float)glfwGetTime() * glm::radians(50.0f), glm::vec3(0.2f, 1.0f, 0.0f));
-        view  = glm::translate(view, glm::vec3(0.0f, -1.0f, -7.0f));
+        auto transform = m.getTransform();
+
+        glm::mat4 model = glm::mat4(1.0f);
+        glm::mat4 view = glm::mat4(1.0f);
+        glm::mat4 projection = glm::mat4(1.0f);
+        view  = glm::translate(view, transform.position);
         int width = App::get().getWindow().getFramebufferWidth();
         int height = App::get().getWindow().getFramebufferHeight();
         projection = glm::perspective(glm::radians(45.0f), (float)width / (float)height, 0.1f, 100.0f);
 
         m_shader.setMat4("model", model);
         m_shader.setMat4("view", view);
-        // note: currently we set the projection matrix each frame, but since the projection matrix rarely changes it's often best practice to set it outside the main loop only once.
         m_shader.setMat4("projection", projection);
 
-        m_models[0]->draw(m_shader);
+        m.draw(m_shader);
     }
 
     void Renderer::addModel(std::unique_ptr<Model> model)
@@ -78,6 +79,11 @@ namespace bk
     void Renderer::setViewport(int x, int y, int width, int height)
     {
         glViewport(x, y, width, height);
+    }
+
+    void Renderer::setBackgroundColor(glm::vec4 color)
+    {
+        m_backgroundColor = color;
     }
 
     void Renderer::shutdown()

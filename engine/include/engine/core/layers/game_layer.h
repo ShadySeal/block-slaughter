@@ -9,7 +9,7 @@ namespace bk
     public:
         void onAttach() override;
         void onDetach() override;
-        void onUpdate(const float& deltaTime) override;
+        void onUpdate(float deltaTime) override;
         void onRender(Renderer& renderer) override;
         void onEvent(Event& event) override;
     };
